@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharma Samaj College - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+            line-height: 1.6;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .animate-fade-in {
+            animation: fade-in 1s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .image-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            width: 100%;
+            height: 100%;
+        }
+        .image-slider-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        .image-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border-radius: 1.5rem;
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .slider-button.left { left: 1rem; }
+        .slider-button.right { right: 1rem; }
+        .notice-list {
+            transition: transform 0.5s ease-in-out;
+        }
+        /* New CSS for Login Form */
+        body.login-page {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1a202c;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease-in-out;
+        }
+        .form-container.active {
+            transform: scale(1.05);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            color: #1a202c;
+        }
+        .form-group input:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+        .button {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #4c51bf;
+            border-radius: 0.75rem;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            outline: none;
+        }
+        .button.secondary {
+             background-color: #d1d5db; /* A gray color for contrast */
+        }
+        .button:hover {
+            background-color: #434190;
+        }
+        .button.secondary:hover {
+            background-color: #9ca3af;
+        }
+        .button:active {
+            transform: scale(0.98);
+        }
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+        }
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        /* Popup styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+        .popup-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: scale(0.8);
+            transition: transform 0.3s ease-out;
+        }
+        .popup-overlay.show .popup-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 login-page">
+
+    <div id="login-container" class="form-container">
+        <div id="login-form">
+            <h2 class="text-3xl font-bold mb-6 text-center text-indigo-700">Login</h2>
+            <form id="login-form-element">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="button mt-4 bg-blue-600 hover:bg-blue-700">Login</button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">
+                Don't have an account? <a href="#" id="show-registration" class="text-blue-600 hover:underline font-semibold">Register now</a>
+            </p>
+        </div>
+
+        <div id="registration-form" class="hidden">
+            <h2 class="text-3xl font-bold mb-6 text-center text-indigo-700">Register</h2>
+            <form id="registration-form-element">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="button mt-4 bg-blue-600 hover:bg-blue-700">Register</button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">
+                Already have an account? <a href="#" id="show-login" class="text-blue-600 hover:underline font-semibold">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="website-content" class="hidden w-full">
+        <header class="bg-white shadow-lg sticky top-0 z-50">
+            <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <img src="q.jpeg" alt="logo" class="w-12 h-12 rounded-md "/>
+                    <a href="#" class="text-2xl font-bold text-gray-900">Dharma Samaj College</a>
+                </div>
+                <div class="hidden md:flex space-x-8 text-lg font-medium">
+                    <a href="#about" class="hover:text-blue-600 transition duration-300">About</a>
+                    <a href="#academics" class="hover:text-blue-600 transition duration-300">Academics</a>
+                    <a href="#admissions" class="hover:text-blue-600 transition duration-300">Admissions</a>
+                    <a href="#student-life" class="hover:text-blue-600 transition duration-300">Student Life</a>
+                    <a href="#gallery" class="hover:text-blue-600 transition duration-300">Gallery</a>
+                    <a href="#contact" class="hover:text-blue-600 transition duration-300">Contact</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#login" class="bg-blue-600 text-white py-2 px-6 rounded-full font-semibold hover:bg-blue-700 transition duration-300 shadow-lg button">Login</a>
+                    <a href="#admission" class="text-blue-600 border border-blue-600 py-2 px-6 rounded-full font-semibold hover:bg-blue-50 transition duration-300 button secondary">Admission</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-900 focus:outline-none" aria-label="Open mobile menu">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+            <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pt-2 pb-4 shadow-lg">
+                <a href="#about" class="block py-2 text-lg font-medium hover:text-blue-600 transition duration-300">About</a>
+                <a href="#academics" class="block py-2 text-lg font-medium hover:text-blue-600 transition duration-300">Academics</a>
+                <a href="#admissions" class="block py-2 text-lg font-medium hover:text-blue-600 transition duration-300">Admissions</a>
+                <a href="#student-life" class="block py-2 text-lg font-medium hover:text-blue-600 transition duration-300">Student Life</a>
+                <a href="#gallery" class="block py-2 text-lg font-medium hover:text-blue-600 transition duration-300">Gallery</a>
+                <a href="#contact" class="block py-2 text-lg font-medium hover:text-blue-600 transition duration-300">Contact</a>
+                <a href="#login" class="block mt-4 py-2 text-center text-white bg-blue-600 rounded-full font-semibold hover:bg-blue-700 transition duration-300 button">Login</a>
+                <a href="#admission" class="block mt-2 py-2 text-center text-blue-600 border border-blue-600 rounded-full font-semibold hover:bg-blue-50 transition duration-300 button secondary">Admission</a>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <section class="bg-blue-50 rounded-3xl p-8 sm:p-16 flex flex-col md:flex-row items-center justify-between shadow-xl mb-12 animate-fade-in">
+                <div class="md:w-1/2">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-blue-900 leading-tight mb-4">
+                        Welcome to <br><span class="text-blue-600">Dharma Samaj College</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-700 mb-6">
+                        Pioneering a brighter future through innovation, education, and community.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#admissions" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 transition duration-300 text-center shadow-lg button">Apply Now</a>
+                        <a href="#about" class="border-2 border-blue-600 text-blue-600 font-bold py-3 px-8 rounded-full hover:bg-blue-100 transition duration-300 text-center button secondary">Learn More</a>
+                    </div>
+                </div>
+                <div id="hero-slider" class="md:w-1/2 mt-8 md:mt-0 relative h-96 md:h-auto">
+                    <div class="image-slider h-full">
+                        <div class="image-slider-container h-full">
+                            <img src="dsfront.png" alt="A modern college building with students walking by" class="rounded-3xl shadow-2xl w-full">
+                            <img src="ds2.png" alt="">
+                            <img src="ds3.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 animate-fade-in">
+                <div class="md:col-span-2 bg-white rounded-3xl p-8 shadow-lg overflow-hidden h-[30rem] sm:h-[20rem] md:h-[30rem] flex flex-col">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Notice Board</h2>
+                    <div class="relative flex-grow overflow-hidden">
+                        <div id="notice-container" class="absolute inset-0 overflow-y-scroll scroll-smooth hide-scrollbar">
+                            <ul id="notice-list" class="space-y-4 text-gray-700 text-lg">
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">New Semester Dates:</span> Classes for the new session begin on October 1st.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Fee Payment Deadline:</span> Last date to pay fees is September 30th.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Merit List for Admissions:</span> The first merit list is now available on the portal.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Annual College Fest:</span> The "Ignite" festival will be held on November 15th.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Internship Opportunities:</span> New opportunities for engineering students have been posted.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Seminar on AI:</span> A special seminar on "AI in Modern Computing" will be held on Oct 10th.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Sports Meet Schedule:</span> Check the notice board for the detailed schedule of the sports meet.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Library Timings:</span> The library will be open until 9 PM starting next week.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">New Club Registration:</span> Student clubs can register for the new academic year until Sept 25th.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Result Declaration:</span> Final year results for B.A. and B.Sc. will be declared next week.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">New Semester Dates:</span> Classes for the new session begin on October 1st.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Fee Payment Deadline:</span> Last date to pay fees is September 30th.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Merit List for Admissions:</span> The first merit list is now available on the portal.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Annual College Fest:</span> The "Ignite" festival will be held on November 15th.
+                                </li>
+                                <li class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                    <span class="font-semibold text-blue-800">Internship Opportunities:</span> New opportunities for engineering students have been posted.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+                            <button id="notice-up" class="bg-blue-600 text-white p-2 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+                                </svg>
+                            </button>
+                            <button id="notice-down" class="bg-blue-600 text-white p-2 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-1 flex flex-col space-y-8">
+                    <div class="bg-white rounded-3xl p-6 shadow-lg animate-fade-in">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Quick Search</h2>
+                        <form action="#" method="get">
+                            <div class="relative">
+                                <input type="search" placeholder="Search for notices, faculty, results..." class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-full focus:ring-blue-500 focus:border-blue-500 text-gray-700 placeholder-gray-500">
+                                <svg class="w-6 h-6 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+                        <a href="#" class="bg-white rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-lg hover:shadow-xl transition duration-300 animate-fade-in button" style="animation-delay: 0.1s;">
+                            <svg class="w-16 h-16 text-blue-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-6 4h6m-5 4h4m-4-8a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <span class="font-bold text-xl text-gray-900">Admission Portal</span>
+                        </a>
+                        <a href="#" class="bg-white rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-lg hover:shadow-xl transition duration-300 animate-fade-in button" style="animation-delay: 0.2s;">
+                            <svg class="w-16 h-16 text-green-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-3.1 0-5.7 1.8-7.5 4a12.083 12.083 0 005.166 6.312A12.083 12.083 0 0012 21l-9-5-9 5 9-5z"></path>
+                            </svg>
+                            <span class="font-bold text-xl text-gray-900">Pay Fee Online</span>
+                        </a>
+                        <a href="#" class="bg-white rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-lg hover:shadow-xl transition duration-300 animate-fade-in button" style="animation-delay: 0.3s;">
+                            <svg class="w-16 h-16 text-purple-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-14 0h12m-8 4h8m-10 0v-4m-2 4h4m-4-8h4m-4-4v4m16 4l-4 4m0-4l4 4"></path>
+                            </svg>
+                            <span class="font-bold text-xl text-gray-900">Merit List</span>
+                        </a>
+                        <a href="#" class="bg-white rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-lg hover:shadow-xl transition duration-300 animate-fade-in button" style="animation-delay: 0.4s;">
+                            <svg class="w-16 h-16 text-yellow-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6M3 10h18M5 14h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="font-bold text-xl text-gray-900">Results</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <section id="about" class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg mb-12 animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-blue-600 pb-2">About Our College</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    Dharma Samaj College is a premier institution dedicated to academic brilliance, innovative research, and holistic development. Since our founding in 1985, we have committed ourselves to nurturing future leaders and creating a vibrant community of thinkers and creators. Our mission is to provide an educational experience that is both challenging and inspiring, preparing students to thrive in a rapidly changing world.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    We believe in fostering a spirit of inquiry and collaboration, offering a wide range of programs across multiple disciplines. Our state-of-the-art facilities, combined with a passionate and experienced faculty, ensure that every student has the resources they need to succeed. We are proud of our rich history and excited about the future we are building together.
+                </p>
+            </section>
+
+            <section id="academics" class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg mb-12 animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-blue-600 pb-2">Our Academic Programs</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-md transition duration-300">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-2">Science & Technology</h3>
+                        <p class="text-gray-700">Explore cutting-edge programs in computer science, engineering, and data analytics. Our labs are equipped with the latest technology to foster innovation.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-md transition duration-300">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-2">Arts & Humanities</h3>
+                        <p class="text-gray-700">Dive into the world of literature, history, and philosophy. Our faculty are dedicated to fostering critical thinking and creative expression.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-md transition duration-300">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-2">Commerce & Business</h3>
+                        <p class="text-gray-700">Prepare for a successful career in business with our comprehensive courses in finance, marketing, and management. We focus on real-world case studies.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admissions" class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg mb-12 animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-blue-600 pb-2">Admissions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <p class="text-lg text-gray-700">
+                            Our admissions process is designed to be straightforward and supportive. We look for students who are not only academically strong but also possess a passion for learning and a desire to contribute to our vibrant campus community.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 text-lg">
+                            <li>Fill out the online application form.</li>
+                            <li>Submit your academic transcripts.</li>
+                            <li>Attend a virtual interview with our admissions team.</li>
+                            <li>Receive your acceptance letter and join our family!</li>
+                        </ul>
+                        <a href="#" class="inline-block mt-4 bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 transition duration-300 shadow-lg button">View Eligibility Criteria</a>
+                    </div>
+                    <div id="admissions-slider" class="relative h-96 md:h-auto">
+                        <div class="image-slider h-full">
+                            <div class="image-slider-container h-full">
+                                <img src="addmitionsection.png" alt="">
+                                <img src="addmi1.png" alt="">
+                                <img src="addmi2.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="student-life" class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg mb-12 animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-blue-600 pb-2">Student Life</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div id="student-life-slider" class="relative h-96 md:h-auto">
+                        <div class="image-slider h-full">
+                            <div class="image-slider-container h-full">
+                                <img src="life.png" alt="">
+                                <img src="life2.png" alt="">
+                                <img src="life3.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-lg text-gray-700">
+                            Life at Dharma Samaj College is a vibrant blend of academics and extracurricular activities. We offer over 50 student clubs and organizations, from robotics and coding to drama and debate. There's something for everyone to explore and grow.
+                        </p>
+                        <p class="text-lg text-gray-700">
+                            Our campus features state-of-the-art sports facilities, a modern library, and a student union where you can relax and socialize. We believe in nurturing well-rounded individuals who are prepared for both professional and personal success.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery" class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg mb-12 animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-blue-600 pb-2">Gallery</h2>
+                <div class="rounded-3xl shadow-lg overflow-hidden">
+                    <img src="https://placehold.co/1200x600/4F46E5/ffffff?text=College+Gallery" alt="कॉलेज गैलरी" class="w-full h-auto object-cover">
+                </div>
+            </section>
+
+            <section id="gallery" class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg mb-12 animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-blue-600 pb-2">Gallery</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <img src="https://placehold.co/400x300/4F46E5/ffffff?text=Event+1" alt="Students at a college event" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <img src="https://placehold.co/400x300/10B981/ffffff?text=Campus+View" alt="A scenic view of the college campus" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <img src="https://placehold.co/400x300/F59E0B/ffffff?text=Student+Project" alt="A group of students working on a project" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <img src="https://placehold.co/400x300/EF4444/ffffff?text=Lab+Session" alt="Students in a chemistry lab" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <img src="https://placehold.co/400x300/6366F1/ffffff?text=Library" alt="The college library with students studying" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <img src="https://placehold.co/400x300/EC4899/ffffff?text=Sports+Meet" alt="Students playing basketball during a sports meet" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <img src="https://placehold.co/400x300/06B6D4/ffffff?text=Convocation" alt="Students graduating at a convocation ceremony" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <img src="https://placehold.co/400x300/A855F7/ffffff?text=Auditorium" alt="The college auditorium during a performance" class="rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                </div>
+            </section>
+            <section id="contact" class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg mb-12 animate-fade-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-blue-600 pb-2">Contact Us</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <form action="#" method="POST" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-lg font-medium text-gray-700 mb-1">Full Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-lg font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500" placeholder="you@example.com">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-lg font-medium text-gray-700 mb-1">Message</label>
+                                <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500" placeholder="Your message..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 transition duration-300 shadow-lg button">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-bold text-xl text-gray-900 mb-2">Our Location</h3>
+                            <p class="text-gray-700">DS College, Aligarh Near Achaltal, Uttar Pradesh</p>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl text-gray-900 mb-2">Contact Details</h3>
+                            <p class="text-gray-700">Email: info@dharmacollege.edu</p>
+                            <p class="text-gray-700">Phone: (123) 456-7890</p>
+                        </div>
+                        <div class="rounded-3xl shadow-lg overflow-hidden w-full h-80">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.73454792629!2d78.07722741508933!3d27.90422118259654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3974a49c90b63e8d%3A0x7d6c6e3d2c140c80!2sD.S.%20College%20Aligarh!5e0!3m2!1sen!2sin!4v1625078500000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <button id="scroll-to-top" class="fixed bottom-8 right-8 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 transform scale-0 opacity-0" aria-label="Scroll to top">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+        </button>
+
+        <footer class="bg-gray-900 text-gray-300 py-12">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-4">Dharma Samaj College</h3>
+                    <p class="text-sm">DS College, Aligarh Near Achaltal, Uttar Pradesh</p>
+                    <p class="text-sm mt-2">Email: info@dharmacollege.edu</p>
+                    <p class="text-sm">Phone: (123) 456-7890</p>
+                </div>
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#admissions" class="hover:text-blue-500">Admissions</a></li>
+                        <li><a href="#academics" class="hover:text-blue-500">Academic Programs</a></li>
+                        <li><a href="#student-life" class="hover:text-blue-500">Student Life</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition duration-300" aria-label="Facebook">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.873V15.42H6.845V12h2.593V9.61c0-2.585 1.579-4.004 3.885-4.004 1.114 0 2.274.198 2.274.198v2.515h-1.282c-1.264 0-1.654.785-1.654 1.597V12h2.88l-.464 3.42h-2.416v6.452C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition duration-300" aria-label="Twitter">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.873V15.42h-2.593V12h2.593V9.61c0-2.585 1.579-4.004 3.885-4.004 1.114 0 2.274.198 2.274.198v2.515h-1.282c-1.264 0-1.654.785-1.654 1.597V12h2.88l-.464 3.42h-2.416v6.452C18.343 21.128 22 16.991 22 12z" /></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition duration-300" aria-label="Instagram">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.873V15.42h-2.593V12h2.593V9.61c0-2.585 1.579-4.004 3.885-4.004 1.114 0 2.274.198 2.274.198v2.515h-1.282c-1.264 0-1.654.785-1.654 1.597V12h2.88l-.464 3.42h-2.416v6.452C18.343 21.128 22 16.991 22 12z" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500 mt-8">
+                © 2024 Dharma Samaj College. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+    
+    <div id="popup-overlay" class="popup-overlay">
+        <div id="popup-content" class="popup-content">
+            <h3 id="popup-title" class="text-2xl font-bold mb-4 text-green-600"></h3>
+            <p id="popup-message" class="text-gray-700"></p>
+            <button id="close-popup" class="button mt-6 bg-blue-600 hover:bg-blue-700">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Website and Login screen elements
+        const loginContainer = document.getElementById('login-container');
+        const websiteContent = document.getElementById('website-content');
+        const body = document.body;
+
+        // Login/Registration form elements
+        const loginForm = document.getElementById('login-form');
+        const registrationForm = document.getElementById('registration-form');
+        const loginFormElement = document.getElementById('login-form-element');
+        const registrationFormElement = document.getElementById('registration-form-element');
+        const showRegistrationLink = document.getElementById('show-registration');
+        const showLoginLink = document.getElementById('show-login');
+        const mainLoginBtn = document.querySelector('a[href="#login"]');
+        
+        // Popup elements
+        const popupOverlay = document.getElementById('popup-overlay');
+        const popupTitle = document.getElementById('popup-title');
+        const popupMessage = document.getElementById('popup-message');
+        const closePopupButton = document.getElementById('close-popup');
+
+        // Function to show the website and hide the login form
+        const showWebsite = () => {
+            loginContainer.classList.add('hidden');
+            websiteContent.classList.remove('hidden');
+            body.classList.remove('login-page');
+            body.classList.add('bg-gray-100');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Function to show the popup
+        const showPopup = (title, message, isSuccess = true) => {
+            popupTitle.textContent = title;
+            popupMessage.textContent = message;
+            popupTitle.style.color = isSuccess ? '#22c55e' : '#ef4444';
+            popupOverlay.style.display = 'flex';
+            setTimeout(() => {
+                popupOverlay.classList.add('show');
+            }, 10);
+        };
+
+        // Function to hide the popup
+        const hidePopup = () => {
+            popupOverlay.classList.remove('show');
+            setTimeout(() => {
+                popupOverlay.style.display = 'none';
+            }, 300);
+        };
+
+        // Event listener for showing registration form
+        showRegistrationLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.classList.add('hidden');
+            registrationForm.classList.remove('hidden');
+        });
+
+        // Event listener for showing login form
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            registrationForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+        
+        // Event listener for main page login button
+        mainLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            websiteContent.classList.add('hidden');
+            loginContainer.classList.remove('hidden');
+            body.classList.add('login-page');
+            body.classList.remove('bg-gray-100');
+        });
+
+        // Event listener for login form submission
+        loginFormElement.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            // Simulate a successful login
+            showPopup('Success!', `You have successfully logged in with email: ${email}`, true);
+            
+            // Clear form fields
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+
+            // Wait for popup to close before showing website
+            closePopupButton.addEventListener('click', () => {
+                hidePopup();
+                showWebsite();
+            });
+            popupOverlay.addEventListener('click', (e) => {
+                if(e.target === popupOverlay) {
+                    hidePopup();
+                    showWebsite();
+                }
+            });
+        });
+
+        // Event listener for registration form submission
+        registrationFormElement.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value;
+            // Simulate a successful registration
+            showPopup('Success!', `User "${username}" has been successfully registered!`, true);
+            
+            // Clear form fields
+            document.getElementById('reg-username').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-password').value = '';
+
+            // Wait for popup to close before showing website
+            closePopupButton.addEventListener('click', () => {
+                hidePopup();
+                showWebsite();
+            });
+            popupOverlay.addEventListener('click', (e) => {
+                if(e.target === popupOverlay) {
+                    hidePopup();
+                    showWebsite();
+                }
+            });
+        });
+
+        // Close popup button
+        closePopupButton.addEventListener('click', hidePopup);
+
+        // Ripple effect for all buttons
+        document.querySelectorAll('.button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                this.appendChild(ripple);
+                ripple.addEventListener('animationend', () => {
+                    this.removeChild(ripple);
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll to top button
+        const scrollToTopButton = document.getElementById('scroll-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopButton.classList.remove('scale-0', 'opacity-0');
+                scrollToTopButton.classList.add('scale-100', 'opacity-100');
+            } else {
+                scrollToTopButton.classList.remove('scale-100', 'opacity-100');
+                scrollToTopButton.classList.add('scale-0', 'opacity-0');
+            }
+        });
+        scrollToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for fade-in animation
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Image Slider function
+        function createCarousel(containerId, images) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const sliderContainer = container.querySelector('.image-slider-container');
+            let currentIndex = 0;
+            let interval;
+            images.forEach(image => {
+                const img = document.createElement('img');
+                img.src = image.url;
+                img.alt = image.alt;
+                img.className = 'w-full h-full object-cover rounded-3xl';
+                sliderContainer.appendChild(img);
+            });
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`;
+            prevButton.className = 'slider-button left';
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>`;
+            nextButton.className = 'slider-button right';
+            container.appendChild(prevButton);
+            container.appendChild(nextButton);
+
+            function updateSlider() {
+                const imageWidth = sliderContainer.firstElementChild.offsetWidth;
+                sliderContainer.style.transform = `translateX(-${currentIndex * imageWidth}px)`;
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateSlider();
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateSlider();
+            }
+
+            function startAutoSlide() {
+                interval = setInterval(nextSlide, 3000);
+            }
+            startAutoSlide();
+            prevButton.addEventListener('click', prevSlide);
+            nextButton.addEventListener('click', nextSlide);
+            container.addEventListener('mouseenter', () => clearInterval(interval));
+            container.addEventListener('mouseleave', startAutoSlide);
+            window.addEventListener('resize', updateSlider);
+        }
+
+        // Notice board auto-scroll and manual controls
+        function setupNoticeBoard() {
+            const noticeContainer = document.getElementById('notice-container');
+            const noticeList = document.getElementById('notice-list');
+            const noticeUpBtn = document.getElementById('notice-up');
+            const noticeDownBtn = document.getElementById('notice-down');
+
+            if (!noticeContainer || !noticeList) return;
+            let scrollInterval;
+            const scrollSpeed = 50;
+            const scrollDistance = 1;
+            function startAutoScroll() {
+                stopAutoScroll();
+                scrollInterval = setInterval(() => {
+                    if (noticeContainer.scrollHeight - noticeContainer.scrollTop <= noticeContainer.clientHeight) {
+                        noticeContainer.scrollTop = 0;
+                    } else {
+                        noticeContainer.scrollTop += scrollDistance;
+                    }
+                }, scrollSpeed);
+            }
+            function stopAutoScroll() {
+                clearInterval(scrollInterval);
+            }
+            noticeUpBtn.addEventListener('click', () => {
+                stopAutoScroll();
+                noticeContainer.scrollTop -= noticeContainer.clientHeight / 2;
+            });
+            noticeDownBtn.addEventListener('click', () => {
+                stopAutoScroll();
+                noticeContainer.scrollTop += noticeContainer.clientHeight / 2;
+            });
+            noticeContainer.addEventListener('mouseenter', stopAutoScroll);
+            noticeContainer.addEventListener('mouseleave', startAutoScroll);
+            startAutoScroll();
+        }
+
+        window.onload = function() {
+            createCarousel('hero-slider', [
+                { url: 'https://placehold.co/600x400/3B82F6/ffffff?text=Modern+College+Building', alt: 'आधुनिक कॉलेज भवन' },
+                { url: 'https://placehold.co/600x400/1E40AF/ffffff?text=Students+on+Campus', alt: 'छात्र परिसर में' },
+                { url: 'https://placehold.co/600x400/0D47A1/ffffff?text=Library+and+Labs', alt: 'पुस्तकालय और प्रयोगशालाएं' }
+            ]);
+            createCarousel('admissions-slider', [
+                { url: 'https://placehold.co/600x400/1E40AF/ffffff?text=Students+Admitted', alt: 'प्रवेशित छात्र' },
+                { url: 'https://placehold.co/600x400/4F46E5/ffffff?text=Admission+Process', alt: 'प्रवेश प्रक्रिया' },
+                { url: 'https://placehold.co/600x400/3B82F6/ffffff?text=Meet+Our+Staff', alt: 'हमारे कर्मचारियों से मिलें' }
+            ]);
+            createCarousel('student-life-slider', [
+                { url: 'https://placehold.co/600x400/60A5FA/ffffff?text=Student+Clubs', alt: 'छात्र क्लब' },
+                { url: 'https://placehold.co/600x400/2563EB/ffffff?text=Sports+and+Games', alt: 'खेल और खेल' },
+                { url: 'https://placehold.co/600x400/1D4ED8/ffffff?text=Festivals+and+Events', alt: 'त्यौहार और कार्यक्रम' }
+            ]);
+            setupNoticeBoard();
+        }
+    </script>
+</body>
+</html>

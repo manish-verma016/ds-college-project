@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daharm Samaj College Fee Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .active-payment-option {
+            border-color: #3B82F6;
+            background-color: #DBEAFE;
+        }
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 90;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .error-message {
+            color: #EF4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        .pay-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+        .shadow-md{
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mx-auto p-4 md:p-8 lg:p-12">
+        <div class="flex justify-between items-center mb-4">
+            <div class="flex items-center space-x-2">
+            </div>
+            <div class="flex space-x-4">
+                <div class="flex space-x-4">
+                    <button onclick="window.history.back()" class="flex items-center px-4 py-2 rounded-lg text-sm font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Back
+                    </button>
+                    <a href="index.htm" class="flex items-center px-4 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-100 hover:bg-blue-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white rounded-lg shadow-xl p-6 md:p-10 border-t-8 border-blue-600">
+            <h1 class="text-3xl md:text-4xl font-bold text-center text-blue-900 mb-2">Daharm Samaj College Fee Payment</h1>
+            <p class="text-gray-600 text-center mb-8">We offer multiple secure and efficient payment options. 💳</p>
+
+            <div class="mb-10 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                <h2 class="text-xl md:text-2xl font-semibold text-blue-800 mb-4">1. Student & Course Details</h2>
+                <form id="student-form" class="space-y-4">
+                    <div>
+                        <label for="student-id" class="block text-sm font-medium text-gray-700">Student ID:</label>
+                        <input type="text" id="student-id" name="student-id" placeholder="Enter your Student ID" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <p id="student-id-error" class="error-message hidden">Student ID is required.</p>
+                    </div>
+                    <div>
+                        <label for="student-name" class="block text-sm font-medium text-gray-700">Full Name:</label>
+                        <input type="text" id="student-name" name="student-name" placeholder="Enter your Full Name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <p id="student-name-error" class="error-message hidden">Full Name is required.</p>
+                    </div>
+                    <div>
+                        <label for="course-select" class="block text-sm font-medium text-gray-700">Select Course:</label>
+                        <select id="course-select" name="course" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                            <option value="">-- Select your Course --</option>
+                            <option value="btech" data-fee="75000">B.Tech</option>
+                            <option value="mtech" data-fee="85000">M.Tech</option>
+                            <option value="bca" data-fee="60000">BCA</option>
+                            <option value="mba" data-fee="90000">MBA</option>
+                            <option value="other" data-fee="50000">Other</option>
+                        </select>
+                        <p id="course-error" class="error-message hidden">Please select a course.</p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mb-10">
+                <h2 class="text-xl md:text-2xl font-semibold text-blue-800 mb-4">2. Select Your Payment Method</h2>
+                <div class="space-y-4">
+                    <div class="payment-option bg-blue-50 p-4 rounded-lg border-2 border-transparent cursor-pointer hover:bg-blue-100 transition-colors duration-200" data-method="online">
+                        <h3 class="text-lg md:text-xl font-medium text-blue-700 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2 text-blue-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18a8 8 0 118-8A8 8 0 0112 20zm-2-9h4v2h-4v-2zm-2-2h8v6h-8V9z"></path></svg>
+                            Online Payment (NEFT/RTGS/IMPS)
+                        </h3>
+                    </div>
+                    <div class="payment-option bg-purple-50 p-4 rounded-lg border-2 border-transparent cursor-pointer hover:bg-purple-100 transition-colors duration-200" data-method="upi">
+                        <h3 class="text-lg md:text-xl font-medium text-purple-700 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2 text-purple-600" viewBox="0 0 24 24" fill="currentColor"><path d="M18 10h-2.12a.99.99 0 00-.98.88l-.01.12.01 1.76a1 1 0 001 1h.12a1 1 0 011 1v4.24a1 1 0 01-1 1h-6a1 1 0 01-1-1V15a1 1 0 011-1h.12a1 1 0 001-1V9.99a1 1 0 00-.98-.99H6a1 1 0 00-1 1v7a1 1 0 001 1h5a1 1 0 011 1v.01a1 1 0 001 1h4a1 1 0 001-1v-4.01a1 1 0 00-1-1h.12a1 1 0 011-1v-2.24a1 1 0 00-1-1h-2.12zm-3.23 2h-1.21a1 1 0 00-1 1v3.25h2.21a1 1 0 001-1v-2.25a1 1 0 00-1-1z"></path></svg>
+                            UPI Payment
+                        </h3>
+                    </div>
+                    <div class="payment-option bg-gray-50 p-4 rounded-lg border-2 border-transparent cursor-pointer hover:bg-gray-100 transition-colors duration-200" data-method="qr">
+                        <h3 class="text-lg md:text-xl font-medium text-gray-700 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2 text-gray-600" viewBox="0 0 24 24" fill="currentColor"><path d="M16 16v-2h-2v2h2zm-2-2h2v-2h-2v2zm-2 2h-2v-2h2v2zm-2-2v2H8v-2h2zm-2 0h2v-2H8v2zm-2 2H4v-2h2v2zm-2-2h2v-2H4v2zm12-4h-2v-2h2v2zm0-2h2V8h-2v2zm-2 0h-2V8h2v2zm-2 0h2V8h-2v2zm-2 0h-2V8h2v2zm-2 0h-2V8h2v2zm-2 0h-2V8h2v2zm-2 0H4V8h2v2z"></path></svg>
+                            QR Code
+                        </h3>
+                    </div>
+                    <div class="payment-option bg-green-50 p-4 rounded-lg border-2 border-transparent cursor-pointer hover:bg-green-100 transition-colors duration-200" data-method="debitcard">
+                        <h3 class="text-lg md:text-xl font-medium text-green-700 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-2 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M21 4H3a2 2 0 00-2 2v12a2 2 0 002 2h18a2 2 0 002-2V6a2 2 0 00-2-2zm-1 12H4V8h16zM5 9h2v2H5zm4 0h6v2H9z"></path></svg>
+                            Debit/Credit Card
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div id="payment-details-container" class="hidden p-6 bg-blue-50 rounded-lg border border-blue-200">
+                <h2 class="text-xl md:text-2xl font-semibold text-blue-800 mb-4">Payment Information</h2>
+                <div id="online-details" class="hidden">
+                    <p class="text-gray-700">Account Name: Dharma Samaj College</p>
+                    <p class="text-gray-700">Account Number: 1234567890</p>
+                    <p class="text-gray-700">IFSC Code: DSCB0000001</p>
+                    <p class="text-gray-700 mt-2">Please make a payment to the above details and enter the transaction ID below.</p>
+                </div>
+                <div id="upi-details" class="hidden">
+                    <p class="text-gray-700">UPI ID: dscollege@upi</p>
+                    <p class="text-gray-700 mt-2">Please make a payment to the above UPI ID and enter the UPI transaction ID below.</p>
+                </div>
+                <div id="qr-details" class="hidden flex flex-col items-center">
+                    <p class="text-gray-700 mb-4">Scan the QR code to pay instantly.</p>
+                    <img src="qr.jpg" alt="QR Code" class="rounded-lg shadow-md">
+                    <p class="text-gray-700 mt-4">After payment, enter the transaction ID below.</p>
+                </div>
+                <div id="debitcard-details" class="hidden">
+                    <p class="text-gray-700 mb-4">Please enter your card details below to complete the payment.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="card-number" class="block text-sm font-medium text-gray-700">Card Number:</label>
+                            <input type="text" id="card-number" name="card-number" placeholder="Enter 16-digit card number" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500">
+                            <p id="card-number-error" class="error-message hidden">Valid card number is required.</p>
+                        </div>
+                        <div>
+                            <label for="card-name" class="block text-sm font-medium text-gray-700">Card Holder Name:</label>
+                            <input type="text" id="card-name" name="card-name" placeholder="Enter name on card" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500">
+                            <p id="card-name-error" class="error-message hidden">Card holder name is required.</p>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="w-1/2">
+                                <label for="expiry-date" class="block text-sm font-medium text-gray-700">Expiry Date (MM/YY):</label>
+                                <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500">
+                                <p id="expiry-date-error" class="error-message hidden">Valid expiry date is required.</p>
+                            </div>
+                            <div class="w-1/2">
+                                <label for="cvv" class="block text-sm font-medium text-gray-700">CVV:</label>
+                                <input type="password" id="cvv" name="cvv" placeholder="CVV" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500">
+                                <p id="cvv-error" class="error-message hidden">CVV is required.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <label for="transaction-id" class="block text-sm font-medium text-gray-700">Transaction ID:</label>
+                    <input type="text" id="transaction-id" name="transaction-id" placeholder="Enter transaction ID" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <p id="transaction-id-error" class="error-message hidden">Transaction ID is required.</p>
+                </div>
+            </div>
+
+            <div id="fee-summary-container" class="hidden mt-8 p-6 bg-green-50 rounded-lg border border-green-200">
+                <h2 class="text-xl md:text-2xl font-semibold text-green-800 mb-4">Fee Summary</h2>
+                <p class="text-gray-700"><span class="font-bold">Total Payable Fee:</span> <span id="total-fee"></span></p>
+            </div>
+
+            <button id="pay-button" class="pay-btn w-full mt-8 px-6 py-3 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                Pay Now
+            </button>
+
+        </div>
+    </div>
+
+    <div id="success-popup" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+        <div class="bg-white p-8 rounded-lg shadow-xl text-center relative">
+            <button id="close-popup-btn" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h3 class="text-2xl font-bold text-green-600 mb-4">Payment Successful!</h3>
+            <p class="text-gray-700">Your fee payment has been successfully processed.</p>
+            <p class="text-sm text-gray-500 mt-2">Click the close button to refresh the page.</p>
+        </div>
+    </div>
+<script>
+    const studentForm = document.getElementById('student-form');
+    const courseSelect = document.getElementById('course-select');
+    const studentId = document.getElementById('student-id');
+    const studentName = document.getElementById('student-name');
+    const payButton = document.getElementById('pay-button');
+    const paymentOptions = document.querySelectorAll('.payment-option');
+    const paymentDetailsContainer = document.getElementById('payment-details-container');
+    const feeSummaryContainer = document.getElementById('fee-summary-container');
+    const totalFeeSpan = document.getElementById('total-fee');
+    const transactionIdInput = document.getElementById('transaction-id');
+    const successPopup = document.getElementById('success-popup');
+    const closePopupBtn = document.getElementById('close-popup-btn');
+    let successTimeout;
+    let selectedMethod = null;
+
+    // New card detail inputs for validation
+    const cardNumberInput = document.getElementById('card-number');
+    const cardNameInput = document.getElementById('card-name');
+    const expiryDateInput = document.getElementById('expiry-date');
+    const cvvInput = document.getElementById('cvv');
+
+    function validateStudentDetails() {
+        let isValid = true;
+        if (studentId.value.trim() === '') {
+            document.getElementById('student-id-error').classList.remove('hidden');
+            isValid = false;
+        } else {
+            document.getElementById('student-id-error').classList.add('hidden');
+        }
+        if (studentName.value.trim() === '') {
+            document.getElementById('student-name-error').classList.remove('hidden');
+            isValid = false;
+        } else {
+            document.getElementById('student-name-error').classList.add('hidden');
+        }
+        if (courseSelect.value === '') {
+            document.getElementById('course-error').classList.remove('hidden');
+            isValid = false;
+        } else {
+            document.getElementById('course-error').classList.add('hidden');
+        }
+        return isValid;
+    }
+
+    function showPaymentDetails(method) {
+        document.querySelectorAll('#payment-details-container > div').forEach(div => div.classList.add('hidden'));
+        document.getElementById(`${method}-details`).classList.remove('hidden');
+        paymentDetailsContainer.classList.remove('hidden');
+        selectedMethod = method;
+    }
+
+    function showFeeSummary() {
+        const selectedOption = courseSelect.options[courseSelect.selectedIndex];
+        const fee = selectedOption.getAttribute('data-fee');
+        if (fee) {
+            totalFeeSpan.textContent = `₹${fee}`;
+            feeSummaryContainer.classList.remove('hidden');
+        } else {
+            feeSummaryContainer.classList.add('hidden');
+        }
+    }
+
+    courseSelect.addEventListener('change', () => {
+        if (validateStudentDetails()) {
+             showFeeSummary();
+        } else {
+            feeSummaryContainer.classList.add('hidden');
+        }
+    });
+
+    payButton.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        let isValid = validateStudentDetails();
+
+        if (!selectedMethod) {
+            alert('Please select a payment method.');
+            return;
+        }
+
+        if (selectedMethod === 'debitcard') {
+            if (cardNumberInput.value.trim().length !== 16) {
+                document.getElementById('card-number-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('card-number-error').classList.add('hidden');
+            }
+            if (cardNameInput.value.trim() === '') {
+                document.getElementById('card-name-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('card-name-error').classList.add('hidden');
+            }
+            if (!/^\d{2}\/\d{2}$/.test(expiryDateInput.value.trim())) {
+                document.getElementById('expiry-date-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('expiry-date-error').classList.add('hidden');
+            }
+            if (cvvInput.value.trim().length < 3 || cvvInput.value.trim().length > 4) {
+                document.getElementById('cvv-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('cvv-error').classList.add('hidden');
+            }
+        } else {
+             if (transactionIdInput.value.trim() === '') {
+                document.getElementById('transaction-id-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('transaction-id-error').classList.add('hidden');
+            }
+        }
+
+
+        if (isValid) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const ripple = this.querySelector('.ripple-circle');
+
+            if (ripple) {
+                ripple.remove();
+            }
+
+            const newRipple = document.createElement('span');
+            newRipple.classList.add('ripple-circle');
+            newRipple.style.left = x + 'px';
+            newRipple.style.top = y + 'px';
+            this.appendChild(newRipple);
+
+            // Add this line to set the login status in local storage
+            localStorage.setItem('isLoggedIn', 'true');
+
+            showSuccessPopup();
+        }
+    });
+
+    function showSuccessPopup() {
+        clearTimeout(successTimeout);
+        successPopup.classList.remove('hidden');
+    }
+
+    function closeSuccessPopup() {
+        successPopup.classList.add('hidden');
+        window.location.reload();
+    }
+    
+    closePopupBtn.addEventListener('click', closeSuccessPopup);
+
+    paymentOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            if (validateStudentDetails()) {
+                paymentOptions.forEach(opt => opt.classList.remove('active-payment-option'));
+                option.classList.add('active-payment-option');
+                const method = option.getAttribute('data-method');
+                showPaymentDetails(method);
+            } else {
+                alert('Please fill out all student details first.');
+            }
+        });
+    });
+
+</script>
+</body>
+</html>

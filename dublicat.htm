@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>College of Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7fafc; }
+        /* notice vertical scroll (in ticker container we use marquee style) */
+        .animate-marquee { display:inline-block; animation: marquee 18s linear infinite; }
+        @keyframes marquee { from { transform: translateX(100%);} to { transform: translateX(-100%);} }
+        /* lightbox overlay */
+        .lightbox { background: rgba(0,0,0,0.8); }
+        /* small helpers */
+        .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+  <!-- NAV -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <img src="q.jpeg" alt="logo" class="w-12 h-12 rounded-md"/>
+        <div>
+          <a href="#" class="text-xl font-semibold"> Dharma Samaj College</a>
+          <div class="text-xs text-gray-500">Empowering learners since 1995</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-gray-700">
+        <a href="#home" class="hover:text-blue-600">Home</a>
+        <a href="#about" class="hover:text-blue-600">About</a>
+        <a href="#admission" class="hover:text-blue-600">Admission</a>
+        <a href="#notices" class="hover:text-blue-600">Notices</a>
+        <a href="#gallery" class="hover:text-blue-600">Gallery</a>
+        <a href="#departments" class="hover:text-blue-600">Departments</a>
+        <a href="#results" class="hover:text-blue-600">Results</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="loginBtn" class="px-3 py-2 border rounded-md text-sm">Login</button>
+        <button id="registerBtn" class="px-3 py-2 bg-blue-600 text-white rounded-md text-sm">Register</button>
+
+        <!-- mobile menu -->
+        <button id="mobileToggle" class="md:hidden p-2 rounded-md hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile nav -->
+    <div id="mobileNav" class="hidden md:hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-4 flex flex-col gap-3">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#admission">Admission</a>
+        <a href="#notices">Notices</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+    </div>
+
+    <!-- Notice Ticker -->
+    <div class="bg-blue-600 text-white">
+      <div class="container mx-auto px-4 py-2 flex items-center gap-4 overflow-hidden">
+        <span class="font-semibold mr-4">Latest Notices:</span>
+        <div id="ticker" class="whitespace-nowrap animate-marquee"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container mx-auto px-4 py-10">
+    <section class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold">Welcome to D.S COLLEGE </h1>
+        <p class="mt-4 text-gray-700">A modern, inclusive college focused on academic excellence, innovation and student success.</p>
+
+        <!-- search -->
+        <div class="mt-6">
+          <label for="globalSearch" class="sr-only">Search</label>
+          <div class="flex gap-2">
+            <input id="globalSearch" type="search" placeholder="Search faculty, notices, results or departments..." class="flex-1 px-4 py-3 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            <button id="searchBtn" class="px-4 py-3 bg-blue-600 text-white rounded-md">Search</button>
+          </div>
+        </div>
+
+        <!-- quick links -->
+        <div class="mt-6 grid sm:grid-cols-2 gap-3">
+          <a href="#admission" class="p-4 rounded-md shadow bg-white flex items-center gap-3">
+            <div class="text-blue-600 text-2xl">📝</div>
+            <div>
+              <div class="font-semibold">Admission Portal</div>
+              <div class="text-sm text-gray-500">Apply online & check status</div>
+            </div>
+          </a>
+          <a href="#pay" class="p-4 rounded-md shadow bg-white flex items-center gap-3">
+            <div class="text-green-600 text-2xl">💳</div>
+            <div>
+              <div class="font-semibold">Pay Fees</div>
+              <div class="text-sm text-gray-500">Secure online payments</div>
+            </div>
+          </a>
+          <a href="#merit" class="p-4 rounded-md shadow bg-white flex items-center gap-3">
+            <div class="text-yellow-600 text-2xl">🏆</div>
+            <div>
+              <div class="font-semibold">Merit List</div>
+              <div class="text-sm text-gray-500">View published merit lists</div>
+            </div>
+          </a>
+          <a href="#gallery" class="p-4 rounded-md shadow bg-white flex items-center gap-3">
+            <div class="text-pink-600 text-2xl">🖼️</div>
+            <div>
+              <div class="font-semibold">Gallery</div>
+              <div class="text-sm text-gray-500">Events & campus life</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- small stats -->
+        <div class="mt-6 flex gap-4">
+          <div class="p-4 bg-white rounded-md shadow w-1/3 text-center">
+            <div class="text-2xl font-bold" id="studentsCount">0</div>
+            <div class="text-sm text-gray-500">Students</div>
+          </div>
+          <div class="p-4 bg-white rounded-md shadow w-1/3 text-center">
+            <div class="text-2xl font-bold" id="facultyCount">0</div>
+            <div class="text-sm text-gray-500">Faculty</div>
+          </div>
+          <div class="p-4 bg-white rounded-md shadow w-1/3 text-center">
+            <div class="text-2xl font-bold" id="coursesCount">6</div>
+            <div class="text-sm text-gray-500">Departments</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <img src="https://dummyimage.com/900x600/edf2ff/1e3a8a.png&text=Campus+Life" alt="Campus" class="rounded shadow-md" />
+      </div>
+    </section>
+
+    <!-- features grid -->
+    <section class="mt-12 grid md:grid-cols-3 gap-6">
+      <div id="box-projects" class="p-6 bg-white rounded-md shadow">
+        <h3 class="font-semibold">Projects</h3>
+        <p class="mt-2 text-sm text-gray-600">Student projects & research highlights.</p>
+        <div class="mt-4 space-y-2">
+          <div class="p-3 border rounded">AI-based Attendance System</div>
+          <div class="p-3 border rounded">E-commerce capstone</div>
+        </div>
+      </div>
+      <div id="box-media" class="p-6 bg-white rounded-md shadow">
+        <h3 class="font-semibold">College in Media</h3>
+        <p class="mt-2 text-sm text-gray-600">Press releases & coverage.</p>
+        <ul class="mt-4 list-disc list-inside text-sm text-gray-600">
+          <li>Ranked Top 50 Colleges (2024)</li>
+          <li>Research grant awarded for solar project</li>
+        </ul>
+      </div>
+      <div id="box-grievance" class="p-6 bg-white rounded-md shadow">
+        <h3 class="font-semibold">Grievance Cell</h3>
+        <p class="mt-2 text-sm text-gray-600">Submit and track complaints anonymously.</p>
+        <button class="mt-4 px-4 py-2 bg-red-600 text-white rounded" onclick="showGrievance()">Submit Grievance</button>
+      </div>
+    </section>
+
+    <!-- Departments & Faculty -->
+    <section id="departments" class="mt-10 grid lg:grid-cols-3 gap-6">
+      <div class="p-6 bg-white rounded-md shadow">
+        <h3 class="font-semibold">Departments</h3>
+        <ul class="mt-4 space-y-2 text-sm text-gray-700">
+          <li>Computer Science</li>
+          <li>Electronics</li>
+          <li>Business Administration</li>
+          <li>Mathematics</li>
+          <li>English</li>
+          <li>Physics</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2 p-6 bg-white rounded-md shadow">
+        <h3 class="font-semibold">Faculty</h3>
+        <div id="facultyList" class="mt-4 grid sm:grid-cols-2 gap-4">
+          <!-- JS will populate -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Notices / notice board -->
+    <section id="notices" class="mt-10 grid md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 p-6 bg-white rounded-md shadow">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold">Notice Board</h3>
+          <div class="flex items-center gap-2">
+            <input id="noticeFilter" placeholder="Filter by dept or keyword" class="px-3 py-2 border rounded" />
+            <button class="px-3 py-2 bg-blue-600 text-white rounded" onclick="openAddNotice()">Add Notice</button>
+          </div>
+        </div>
+
+        <div class="mt-4 h-72 overflow-auto border rounded p-3" id="noticeContainer">
+          <!-- notices inserted here -->
+        </div>
+      </div>
+
+      <aside class="p-6 bg-white rounded-md shadow">
+        <h4 class="font-semibold">Important Links</h4>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#admission" class="text-blue-600">Admission Portal</a></li>
+          <li><a href="#pay" class="text-blue-600">Fee Payment</a></li>
+          <li><a href="#results" class="text-blue-600">Results</a></li>
+          <li><a href="#gallery" class="text-blue-600">Gallery</a></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="mt-10">
+      <h3 class="font-semibold">Gallery</h3>
+      <div class="mt-4 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="galleryGrid">
+        <!-- images -->
+      </div>
+    </section>
+
+    <!-- Admission form -->
+    <section id="admission" class="mt-10 p-6 bg-white rounded-md shadow">
+      <h3 class="font-semibold">Admission Form</h3>
+      <form id="admissionForm" class="mt-4 grid md:grid-cols-2 gap-4">
+        <input required name="name" placeholder="Full name" class="px-3 py-2 border rounded" />
+        <input required name="email" type="email" placeholder="Email" class="px-3 py-2 border rounded" />
+        <select required name="course" class="px-3 py-2 border rounded">
+          <option value="">Select course</option>
+          <option>BCA</option>
+          <option>BSc Computer Science</option>
+          <option>BBA</option>
+        </select>
+        <input name="phone" placeholder="Phone" class="px-3 py-2 border rounded" />
+        <div class="md:col-span-2 flex gap-3">
+          <button class="px-4 py-2 bg-green-600 text-white rounded">Submit Application</button>
+          <button type="button" class="px-4 py-2 border rounded" onclick="viewAdmissions()">View Applications</button>
+        </div>
+      </form>
+      <div id="admissionList" class="mt-4"></div>
+    </section>
+
+    <!-- Fee Payment -->
+    <section id="pay" class="mt-10 p-6 bg-white rounded-md shadow">
+      <h3 class="font-semibold">Pay Fees</h3>
+      <p class="text-sm text-gray-600 mt-2">This demo simulates the payment flow. For production, integrate Razorpay/Stripe and secure your backend keys.</p>
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <input id="feeUserEmail" placeholder="Your registered email" class="px-3 py-2 border rounded md:col-span-2" />
+        <input id="feeAmount" type="number" placeholder="Amount (INR)" class="px-3 py-2 border rounded" />
+        <div class="md:col-span-3 flex gap-3">
+          <button class="px-4 py-2 bg-blue-600 text-white rounded" onclick="simulatePayment()">Pay Now (Sim)</button>
+          <button class="px-4 py-2 border rounded" onclick="viewPayments()">View Payments</button>
+        </div>
+      </div>
+      <div id="paymentsList" class="mt-4"></div>
+    </section>
+
+    <!-- Merit List -->
+    <section id="merit" class="mt-10 p-6 bg-white rounded-md shadow">
+      <h3 class="font-semibold">Merit List</h3>
+      <p class="text-sm text-gray-600 mt-2">Admin can upload CSV (name,email,score) and it will be shown below.</p>
+      <div class="mt-4 flex items-center gap-3">
+        <input id="meritFile" type="file" accept=".csv" />
+        <button class="px-4 py-2 bg-yellow-500 text-white rounded" onclick="uploadMerit()">Upload CSV</button>
+        <button class="px-4 py-2 border rounded" onclick="clearMerit()">Clear</button>
+      </div>
+      <div id="meritTable" class="mt-4 overflow-auto"></div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="mt-10 p-6 bg-white rounded-md shadow">
+      <h3 class="font-semibold">Results</h3>
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <input id="resultRoll" placeholder="Enter email/roll" class="px-3 py-2 border rounded" />
+        <button class="px-4 py-2 bg-blue-600 text-white rounded" onclick="searchResult()">Search</button>
+        <div id="resultOutput" class="md:col-span-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t mt-12">
+    <div class="container mx-auto px-4 py-6 text-gray-600 text-sm flex justify-between items-center">
+      <div>© <span id="yr"></span> College of Excellence</div>
+      <div class="space-x-4">
+        <a href="#" class="hover:text-blue-600">Privacy</a>
+        <a href="#" class="hover:text-blue-600">Terms</a>
+        <a href="#" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="fixed inset-0 hidden items-center justify-center z-50 lightbox">
+    <img id="lightboxImg" class="max-h-[85vh] max-w-[95vw] rounded shadow" src="" alt="photo"/>
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 p-3 rounded-full bg-white text-gray-800">✕</button>
+  </div>
+
+  <!-- MODALS (Login/Register/Add Notice/Grievance) -->
+  <div id="modalBackdrop" class="fixed inset-0 hidden items-center justify-center z-50" style="background:rgba(0,0,0,0.4)"></div>
+
+  <div id="loginModal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-md p-6 w-full max-w-md shadow">
+      <h3 class="font-semibold">Login</h3>
+      <form id="loginForm" class="mt-4 grid gap-3">
+        <input name="email" placeholder="Email" required class="px-3 py-2 border rounded" />
+        <input name="password" type="password" placeholder="Password" required class="px-3 py-2 border rounded" />
+        <div class="flex justify-end gap-3">
+          <button type="button" class="px-4 py-2 border rounded" onclick="closeLogin()">Cancel</button>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded">Login</button>
+        </div>
+      </form>
+      <div class="text-xs text-gray-500 mt-3">Admin account: <strong>admin@college.com</strong> / <strong>admin123</strong></div>
+    </div>
+  </div>
+
+  <div id="registerModal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-md p-6 w-full max-w-md shadow">
+      <h3 class="font-semibold">Register</h3>
+      <form id="registerForm" class="mt-4 grid gap-3">
+        <input name="name" placeholder="Full name" required class="px-3 py-2 border rounded" />
+        <input name="email" placeholder="Email" type="email" required class="px-3 py-2 border rounded" />
+        <input name="password" placeholder="Password" type="password" required class="px-3 py-2 border rounded" />
+        <div class="flex justify-end gap-3">
+          <button type="button" class="px-4 py-2 border rounded" onclick="closeRegister()">Cancel</button>
+          <button class="px-4 py-2 bg-green-600 text-white rounded">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="addNoticeModal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-md p-6 w-full max-w-lg shadow">
+      <h3 class="font-semibold">Add Notice (Admin)</h3>
+      <form id="addNoticeForm" class="mt-4 grid gap-3">
+        <input name="title" placeholder="Title" required class="px-3 py-2 border rounded" />
+        <input name="department" placeholder="Department (optional)" class="px-3 py-2 border rounded" />
+        <textarea name="body" placeholder="Notice details" rows="4" required class="px-3 py-2 border rounded"></textarea>
+        <div class="flex justify-end gap-3">
+          <button type="button" class="px-4 py-2 border rounded" onclick="closeAddNotice()">Cancel</button>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="grievanceModal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-md p-6 w-full max-w-lg shadow">
+      <h3 class="font-semibold">Submit Grievance</h3>
+      <form id="grievForm" class="mt-4 grid gap-3">
+        <input name="topic" placeholder="Topic" class="px-3 py-2 border rounded" />
+        <textarea name="message" placeholder="Describe your grievance" rows="5" class="px-3 py-2 border rounded"></textarea>
+        <div class="flex justify-end gap-3">
+          <button type="button" class="px-4 py-2 border rounded" onclick="closeGrievance()">Cancel</button>
+          <button class="px-4 py-2 bg-red-600 text-white rounded">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ---------- initial demo data ----------
+    const demoNotices = [
+      {id:1, title:'Admissions open for 2025 session', department:'All', body:'Apply online before July 31.', created_at:'2025-06-02'},
+      {id:2, title:'Holiday on 15th August', department:'All', body:'Independence Day holiday.', created_at:'2025-08-10'},
+      {id:3, title:'Seminar on AI - Registration', department:'Computer Science', body:'Register by 25th Aug.', created_at:'2025-08-12'}
+    ];
+    const demoFaculty = [
+      {id:1, name:'Dr. Anita Sharma', dept:'Computer Science', email:'anita@college.com'},
+      {id:2, name:'Mr. Rajesh Kumar', dept:'Mathematics', email:'rajesh@college.com'},
+      {id:3, name:'Ms. Priya Singh', dept:'English', email:'priya@college.com'},
+      {id:4, name:'Dr. Amar Joshi', dept:'Electronics', email:'amar@college.com'}
+    ];
+    const demoGallery = [
+      'https://dummyimage.com/800x600/ffc4d6/7a0254.png&text=Event+1',
+      'https://dummyimage.com/800x600/ccf7ff/134e4a.png&text=Event+2',
+      'https://dummyimage.com/800x600/fff4cc/806000.png&text=Event+3',
+      'https://dummyimage.com/800x600/e6e6ff/2f2c6f.png&text=Event+4',
+      'https://dummyimage.com/800x600/dff7e6/0f6f3a.png&text=Campus+1',
+      'https://dummyimage.com/800x600/f0f0f0/333.png&text=Lab'
+    ];
+    const demoResults = [
+      {id:1, email:'student1@college.com', course:'BCA', semester:1, grade:'A'},
+      {id:2, email:'student2@college.com', course:'BSc', semester:1, grade:'B+'}
+    ];
+    // seed localStorage on first load
+    if(!localStorage.getItem('college_notices')) localStorage.setItem('college_notices', JSON.stringify(demoNotices));
+    if(!localStorage.getItem('college_faculty')) localStorage.setItem('college_faculty', JSON.stringify(demoFaculty));
+    if(!localStorage.getItem('college_gallery')) localStorage.setItem('college_gallery', JSON.stringify(demoGallery));
+    if(!localStorage.getItem('college_results')) localStorage.setItem('college_results', JSON.stringify(demoResults));
+    if(!localStorage.getItem('college_users')) {
+      // default admin user + sample student
+      const users = [
+        {id:1,name:'Admin',email:'admin@college.com',password:'admin123',role:'admin'},
+        {id:2,name:'Student One',email:'student1@college.com',password:'student123',role:'student'}
+      ];
+      localStorage.setItem('college_users', JSON.stringify(users));
+    }
+
+    // ---------- helpers ----------
+    function $(s){ return document.querySelector(s); }
+    function $all(s){ return Array.from(document.querySelectorAll(s)); }
+
+    // populate UI with data
+    function renderTicker() {
+      const arr = JSON.parse(localStorage.getItem('college_notices')||'[]');
+      const node = $('#ticker');
+      if(!node) return;
+      node.innerHTML = arr.map(n => `<span class="mx-6">${escapeHtml(n.title)} (${escapeHtml(n.department || 'All')})</span>`).join('');
+    }
+
+    function renderNoticeBoard(filter='') {
+      const arr = JSON.parse(localStorage.getItem('college_notices')||'[]').slice().reverse();
+      const container = $('#noticeContainer');
+      container.innerHTML = '';
+      arr.filter(n => {
+        if(!filter) return true;
+        filter = filter.toLowerCase();
+        return (n.title + ' ' + n.body + ' ' + (n.department||'')).toLowerCase().includes(filter);
+      }).forEach(n => {
+        const el = document.createElement('div');
+        el.className = 'p-3 mb-3 border rounded bg-gray-50';
+        el.innerHTML = `<div class="flex justify-between items-start">
+          <div>
+            <div class="font-semibold">${escapeHtml(n.title)}</div>
+            <div class="text-xs text-gray-500">${escapeHtml(n.department || 'All')} • ${escapeHtml(n.created_at || new Date().toISOString().slice(0,10))}</div>
+          </div>
+          <div class="text-sm text-gray-500">${n.pinned? 'Pinned':''}</div>
+        </div>
+        <p class="mt-2 text-sm">${escapeHtml(n.body)}</p>`;
+        container.appendChild(el);
+      });
+      renderTicker();
+    }
+
+    function renderFaculty() {
+      const arr = JSON.parse(localStorage.getItem('college_faculty')||'[]');
+      const container = $('#facultyList');
+      container.innerHTML = '';
+      arr.forEach(f => {
+        const el = document.createElement('div');
+        el.className = 'p-3 border rounded bg-white';
+        el.innerHTML = `<div class="font-semibold">${escapeHtml(f.name)}</div>
+          <div class="text-sm text-gray-500">${escapeHtml(f.dept)}</div>
+          <div class="text-xs text-gray-400 mt-2">${escapeHtml(f.email)}</div>`;
+        container.appendChild(el);
+      });
+      $('#facultyCount').textContent = arr.length;
+    }
+
+    function renderGallery() {
+      const arr = JSON.parse(localStorage.getItem('college_gallery')||'[]');
+      const grid = $('#galleryGrid');
+      grid.innerHTML = '';
+      arr.forEach((src, i) => {
+        const el = document.createElement('div');
+        el.className = 'rounded overflow-hidden shadow bg-white';
+        el.innerHTML = `<button class="w-full h-full" onclick="openLightbox('${src}')">
+          <img src="${src}" alt="gallery-${i}" class="w-full h-48 object-cover" />
+        </button>`;
+        grid.appendChild(el);
+      });
+    }
+
+    function renderCounts() {
+      const users = JSON.parse(localStorage.getItem('college_users')||'[]');
+      $('#studentsCount').textContent = users.filter(u => u.role === 'student').length;
+    }
+
+    function renderMeritTable() {
+      const arr = JSON.parse(localStorage.getItem('college_merit')||'[]');
+      const out = $('#meritTable');
+      if(arr.length === 0) {
+        out.innerHTML = '<div class="text-sm text-gray-500">No merit list uploaded yet.</div>';
+        return;
+      }
+      const rows = arr.map((r, idx) => `<tr class="${idx%2? 'bg-gray-50':''}"><td class="px-3 py-2 border">${r.name}</td><td class="px-3 py-2 border">${r.email}</td><td class="px-3 py-2 border">${r.score}</td></tr>`).join('');
+      out.innerHTML = `<table class="w-full border-collapse"><thead><tr class="bg-gray-100"><th class="px-3 py-2 border text-left">Name</th><th class="px-3 py-2 border text-left">Email</th><th class="px-3 py-2 border text-left">Score</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function renderAdmissions() {
+      const arr = JSON.parse(localStorage.getItem('college_admissions')||'[]');
+      const out = $('#admissionList');
+      if(arr.length === 0) out.innerHTML = '<div class="text-sm text-gray-500">No applications submitted yet.</div>';
+      else {
+        out.innerHTML = `<div class="overflow-auto"><table class="w-full border-collapse"><thead><tr class="bg-gray-100"><th class="px-3 py-2 border">Name</th><th class="px-3 py-2 border">Email</th><th class="px-3 py-2 border">Course</th><th class="px-3 py-2 border">Status</th></tr></thead><tbody>${arr.map(a=>`<tr><td class="px-3 py-2 border">${escapeHtml(a.name)}</td><td class="px-3 py-2 border">${escapeHtml(a.email)}</td><td class="px-3 py-2 border">${escapeHtml(a.course)}</td><td class="px-3 py-2 border">${escapeHtml(a.status)}</td></tr>`).join('')}</tbody></table></div>`;
+      }
+    }
+
+    function renderPayments() {
+      const arr = JSON.parse(localStorage.getItem('college_payments')||'[]');
+      const out = $('#paymentsList');
+      if(arr.length === 0) out.innerHTML = '<div class="text-sm text-gray-500">No payments yet.</div>';
+      else out.innerHTML = `<ul class="space-y-2">${arr.map(p=>`<li class="p-3 border rounded bg-gray-50">${escapeHtml(p.email)} — ₹${p.amount} — ${escapeHtml(p.status)} — ${escapeHtml(p.date)}</li>`).join('')}</ul>`;
+    }
+
+    function escapeHtml(text='') {
+      return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    }
+
+    // ---------- UI actions ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTicker(); renderNoticeBoard(); renderFaculty(); renderGallery(); renderCounts(); renderMeritTable(); renderAdmissions(); renderPayments();
+      $('#yr').textContent = new Date().getFullYear();
+
+      // mobile toggle
+      $('#mobileToggle').addEventListener('click', () => { $('#mobileNav').classList.toggle('hidden'); });
+
+      // search
+      $('#searchBtn').addEventListener('click', () => {
+        const q = $('#globalSearch').value.trim().toLowerCase();
+        if(!q) return alert('Enter search text');
+        // search notices, faculty, results
+        const notices = JSON.parse(localStorage.getItem('college_notices')||'[]').filter(n=> (n.title+n.body+(n.department||'')).toLowerCase().includes(q));
+        const faculty = JSON.parse(localStorage.getItem('college_faculty')||'[]').filter(f=> (f.name+f.dept+f.email).toLowerCase().includes(q));
+        const results = JSON.parse(localStorage.getItem('college_results')||'[]').filter(r=> (r.email+ r.course + (r.grade||'')).toLowerCase().includes(q));
+        let msg = '';
+        if(notices.length) msg += `Notices (${notices.length}):\\n` + notices.map(n=>'- '+n.title).slice(0,5).join('\\n') + '\\n\\n';
+        if(faculty.length) msg += `Faculty (${faculty.length}):\\n` + faculty.map(f=>'- '+f.name+' ('+f.dept+')').slice(0,5).join('\\n') + '\\n\\n';
+        if(results.length) msg += `Results (${results.length}):\\n` + results.map(r=>'- '+r.email+' — '+r.grade).slice(0,5).join('\\n');
+        if(!msg) msg = 'No results found for \"' + q + '\"';
+        alert(msg);
+      });
+
+      // notice filter
+      $('#noticeFilter').addEventListener('input', e => renderNoticeBoard(e.target.value.trim()));
+
+      // handle login/register toggles
+      $('#loginBtn').addEventListener('click', openLogin);
+      $('#registerBtn').addEventListener('click', openRegister);
+
+      // login form
+      $('#loginForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const email = ev.target.email.value.trim().toLowerCase();
+        const pwd = ev.target.password.value;
+        const users = JSON.parse(localStorage.getItem('college_users')||'[]');
+        const u = users.find(x=>x.email.toLowerCase() === email && x.password === pwd);
+        if(!u) return alert('Invalid credentials');
+        localStorage.setItem('college_session', JSON.stringify({email:u.email, role:u.role, name:u.name}));
+        closeLogin();
+        alert('Logged in as ' + u.name);
+        // if admin show admin controls (this demo shows add notice button already)
+      });
+
+      // register form
+      $('#registerForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const name = ev.target.name.value.trim();
+        const email = ev.target.email.value.trim().toLowerCase();
+        const password = ev.target.password.value;
+        if(!name || !email || !password) return alert('Fill all fields.');
+        const users = JSON.parse(localStorage.getItem('college_users')||'[]');
+        if(users.find(u=>u.email===email)) return alert('Email already registered');
+        const id = users.length ? Math.max(...users.map(u=>u.id))+1 : 1;
+        users.push({id,name,email,password,role:'student'});
+        localStorage.setItem('college_users', JSON.stringify(users));
+        closeRegister();
+        alert('Registration successful. You can login now.');
+        renderCounts();
+      });
+
+      // add notice
+      $('#addNoticeForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        // check admin session
+        const sess = JSON.parse(localStorage.getItem('college_session')||'null');
+        if(!sess || sess.role !== 'admin') return alert('Only admin can publish notices. Login as admin@college.com / admin123');
+        const title = ev.target.title.value.trim();
+        const department = ev.target.department.value.trim();
+        const body = ev.target.body.value.trim();
+        const arr = JSON.parse(localStorage.getItem('college_notices')||'[]');
+        arr.push({id:Date.now(), title, department, body, created_at: new Date().toISOString().slice(0,10)});
+        localStorage.setItem('college_notices', JSON.stringify(arr));
+        closeAddNotice();
+        renderNoticeBoard();
+        alert('Notice published.');
+      });
+
+      // grievance
+      $('#grievForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const topic = ev.target.topic.value.trim();
+        const message = ev.target.message.value.trim();
+        const arr = JSON.parse(localStorage.getItem('college_grievances')||'[]');
+        arr.push({id:Date.now(), topic, message, status:'submitted', date: new Date().toISOString()});
+        localStorage.setItem('college_grievances', JSON.stringify(arr));
+        closeGrievance();
+        alert('Grievance submitted. Reference ID: ' + (arr[arr.length-1].id));
+      });
+
+      // admission form
+      $('#admissionForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const data = {
+          name: ev.target.name.value.trim(),
+          email: ev.target.email.value.trim(),
+          course: ev.target.course.value,
+          phone: ev.target.phone.value.trim(),
+          status: 'pending',
+          applied_at: new Date().toISOString().slice(0,10)
+        };
+        const arr = JSON.parse(localStorage.getItem('college_admissions')||'[]');
+        arr.push(data);
+        localStorage.setItem('college_admissions', JSON.stringify(arr));
+        alert('Application submitted.');
+        renderAdmissions();
+        ev.target.reset();
+      });
+
+      // upload merit (via file input)
+      $('#meritFile').addEventListener('change', (e) => {
+        // do nothing - upload handled by button
+      });
+    });
+
+    // ---------- modal helpers ----------
+    function openLogin(){ $('#modalBackdrop').classList.remove('hidden'); $('#loginModal').classList.remove('hidden'); }
+    function closeLogin(){ $('#modalBackdrop').classList.add('hidden'); $('#loginModal').classList.add('hidden'); }
+    function openRegister(){ $('#modalBackdrop').classList.remove('hidden'); $('#registerModal').classList.remove('hidden'); }
+    function closeRegister(){ $('#modalBackdrop').classList.add('hidden'); $('#registerModal').classList.add('hidden'); }
+    function openAddNotice(){ $('#modalBackdrop').classList.remove('hidden'); $('#addNoticeModal').classList.remove('hidden'); }
+    function closeAddNotice(){ $('#modalBackdrop').classList.add('hidden'); $('#addNoticeModal').classList.add('hidden'); }
+    function showGrievance(){ $('#modalBackdrop').classList.remove('hidden'); $('#grievanceModal').classList.remove('hidden'); }
+    function closeGrievance(){ $('#modalBackdrop').classList.add('hidden'); $('#grievanceModal').classList.add('hidden'); }
+    function openLightbox(src){ $('#lightboxImg').src = src; $('#lightbox').classList.remove('hidden'); $('#lightbox').classList.add('flex'); }
+    function closeLightbox(){ $('#lightbox').classList.add('hidden'); $('#lightbox').classList.remove('flex'); }
+
+    // ---------- gallery lightbox & populate ----------
+    function populateGalleryAndData() {
+      renderGallery();
+      renderFaculty();
+      renderNoticeBoard();
+      renderCounts();
+      renderMeritTable();
+      renderAdmissions();
+      renderPayments();
+    }
+
+    // merit upload: parse CSV simple (name,email,score)
+    function uploadMerit() {
+      const f = $('#meritFile').files[0];
+      if(!f) return alert('Choose a CSV file first');
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = e.target.result;
+        // naive CSV parse
+        const lines = text.split(/\\r?\\n/).filter(Boolean);
+        const rows = lines.map(l => l.split(',').map(c=>c.trim()));
+        const arr = rows.map(r => ({name:r[0]||'', email:r[1]||'', score:r[2]||''}));
+        localStorage.setItem('college_merit', JSON.stringify(arr));
+        renderMeritTable();
+        alert('Merit list uploaded. ' + arr.length + ' rows.');
+      };
+      reader.readAsText(f);
+    }
+    function clearMerit(){ localStorage.removeItem('college_merit'); renderMeritTable(); }
+
+    // payment (simulation)
+    function simulatePayment() {
+      const email = $('#feeUserEmail').value.trim();
+      const amount = Number($('#feeAmount').value);
+      if(!email || !amount || amount <= 0) return alert('Enter email and valid amount.');
+      const payments = JSON.parse(localStorage.getItem('college_payments')||'[]');
+      const rec = {id:Date.now(), email, amount, status:'paid (sim)', date: new Date().toLocaleString()};
+      payments.push(rec);
+      localStorage.setItem('college_payments', JSON.stringify(payments));
+      renderPayments();
+      alert('Payment simulated (for demo). In production integrate Razorpay/Stripe server-side');
+    }
+    function viewPayments(){ renderPayments(); window.location.hash='#pay'; }
+
+    // view admissions
+    function viewAdmissions(){ renderAdmissions(); window.location.hash='#admission'; }
+
+    // search result by email/roll
+    function searchResult() {
+      const q = $('#resultRoll').value.trim().toLowerCase();
+      if(!q) return alert('Enter email or roll');
+      const arr = JSON.parse(localStorage.getItem('college_results')||'[]');
+      const found = arr.filter(r=> (r.email||'').toLowerCase().includes(q));
+      if(found.length === 0) alert('No results found');
+      else {
+        $('#resultOutput').innerHTML = found.map(f=>`<div class="p-3 border rounded mb-2">Email: ${escapeHtml(f.email)} • ${escapeHtml(f.course)} • Sem ${escapeHtml(f.semester)} • Grade: ${escapeHtml(f.grade)}</div>`).join('');
+      }
+    }
+
+    // utility to open add notice only for admin
+    function openAddOnlyIfAdmin(){
+      const sess = JSON.parse(localStorage.getItem('college_session')||'null');
+      if(sess && sess.role === 'admin') openAddNotice();
+      else alert('Only admin can add notices. Login as admin@college.com / admin123');
+    }
+
+    // attach openAddOnlyIfAdmin to button (in case)
+    window.openAddNotice = openAddOnlyIfAdmin;
+
+    // show grievance modal
+    window.showGrievance = showGrievance;
+
+    // initial population
+    populateGalleryAndData();
+
+    // small UI polish: allow clicking outside modals to close
+    document.addEventListener('click', (e) => {
+      if(e.target.id === 'modalBackdrop') {
+        $('#modalBackdrop').classList.add('hidden'); $all('#loginModal,#registerModal,#addNoticeModal,#grievanceModal').forEach(m=>m.classList.add('hidden'));
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results - Dharma Samaj College</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --primary-dark: #0056b3;
+            --secondary-color: #28a745;
+            --background-color: #f0f2f5;
+            --card-color: rgba(255, 255, 255, 0.7);
+            --text-color: #333;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Global Wrapper for Consistent Width --- */
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 20px; /* Add horizontal padding for smaller screens */
+           
+        }
+
+        /* --- Header --- */
+        .header {
+            background: #004d99;
+            color: white;
+            padding: 15px 0; /* Padding is now handled by .page-wrapper */
+            display: flex;
+            justify-content:space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            
+            
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .back-home-button {
+            padding: 10px 20px;
+            margin-right: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            white-space: nowrap;
+        }
+        .back-home-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background-color: #121a14;
+        }
+        .logo {
+            height: 60px;
+            width: 60px;
+            object-fit: contain;
+        }
+
+        /* --- Main Content Container --- */
+        .container {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 50px 0; /* Padding is now handled by .page-wrapper */
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .result-card {
+            background: var(--card-color);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+            animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .result-card:nth-child(1) { animation-delay: 0.1s; }
+        .result-card:nth-child(2) { animation-delay: 0.2s; }
+        .result-card:nth-child(3) { animation-delay: 0.3s; }
+        .result-card:nth-child(4) { animation-delay: 0.4s; }
+        .result-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .result-card h2 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        /* --- Form & Inputs --- */
+        .form-section {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            background-color: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.15);
+        }
+
+        /* --- Buttons with Enhanced Ripple Effect --- */
+        .ripple-button {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+        }
+        .ripple-button:hover {
+            background-color: rgb(17, 17, 31);
+            box-shadow: 0 0 15px rgba(17, 19, 21, 0.3);
+        }
+        .ripple-button:active {
+            transform: scale(0.98);
+        }
+        .ripple-button .ripple-span {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+        }
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* --- Modal for Results --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.3s;
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 600px;
+            text-align: left;
+            position: relative;
+            transform: scale(0.8);
+            animation: zoomIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes zoomIn {
+            to { transform: scale(1); }
+        }
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-button:hover, .close-button:focus {
+            color: #555;
+        }
+        .modal-content h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+        .modal-content p {
+            margin: 10px 0;
+        }
+        .modal-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .modal-content th, .modal-content td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .modal-content th {
+            background-color: #f7f7f7;
+        }
+        .modal-content tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* --- Media Queries for responsive design --- */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-brand {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+            .header h1 {
+                font-size: 1.5em;
+            }
+            .back-home-button {
+                width: 100%;
+                text-align: center;
+                margin-top: 10px;
+            }
+            .container {
+                /* On small screens, the grid will automatically stack due to minmax(280px, 1fr) */
+                padding: 20px;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                height: 50px;
+                width: 50px;
+            }
+            .header h1 {
+                font-size: 1.2em;
+            }
+            .form-section {
+                padding: 0;
+            }
+            .modal-content {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="page-wrapper header-content">
+            <div class="header-brand">
+                <img class="logo" src="q.jpeg" alt="Dharma Samaj College Logo">
+                <h1>Dharma Samaj College</h1>
+            </div>
+            
+        </div>
+        <a href="index.htm" class="back-home-button"> Home</a>
+    </header>
+
+    <main class="page-wrapper">
+        <div class="container">
+            <div class="result-card">
+                <h2>Exam Results</h2>
+                <p>View your result by entering your details.</p>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="examName">Name of the Exam</label>
+                        <select id="examName">
+                            <option value="">Select an Exam</option>
+                            <option value="CUET">CUET</option>
+                            <option value="JEE Main">JEE Main</option>
+                            <option value="B.Sc. Finals">B.Sc. Finals</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rollNumber">Application/Roll Number</label>
+                        <input type="text" id="rollNumber" placeholder="Enter Roll Number">
+                    </div>
+                    <div class="form-group">
+                        <label for="examYear">Select Year</label>
+                        <select id="examYear">
+                            <option value="">Select Year</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                        </select>
+                    </div>
+                    <button class="ripple-button" onclick="searchResult(event)">View Result</button>
+                </div>
+            </div>
+            <div class="result-card">
+                <h2>Download Scorecard</h2>
+                <p>Download your official scorecard with your marks and rank.</p>
+                <button class="ripple-button" onclick="showDownload()">Download Scorecard</button>
+            </div>
+            <div class="result-card">
+                <h2>Merit List</h2>
+                <p>View the merit list and see your ranking among other students.</p>
+                <button class="ripple-button" onclick="showMeritList()">View Merit List</button>
+            </div>
+            <div class="result-card">
+                <h2>Cutoffs</h2>
+                <p>Check the cutoff marks for different categories and courses.</p>
+                <button class="ripple-button" onclick="showCutoffs()">View Cutoffs</button>
+            </div>
+            <div class="result-card">
+                <h2>Degree Verification</h2>
+                <p>Verify the authenticity of your degree and certificates online.</p>
+                <button class="ripple-button" onclick="showVerification()">Verify Degree</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+    <script>
+        const resultsData = [
+            { rollNumber: 'DS1001', examName: 'CUET', examYear: '2025', name: 'Alok Sharma', marks: 450, status: 'Pass', rank: 12 },
+            { rollNumber: 'DS1002', examName: 'JEE Main', examYear: '2025', name: 'Priya Verma', marks: 210, status: 'Pass', rank: 55 },
+            { rollNumber: 'DS1003', examName: 'B.Sc. Finals', examYear: '2024', name: 'Rahul Singh', marks: 88, status: 'Pass', rank: 1 },
+            { rollNumber: 'DS1004', examName: 'CUET', examYear: '2025', name: 'Nisha Gupta', marks: 390, status: 'Pass', rank: 25 },
+        ];
+        const cutoffData = [
+            { exam: 'CUET', category: 'General', cutoff: '400 / 800' },
+            { exam: 'CUET', category: 'OBC', cutoff: '380 / 800' },
+            { exam: 'JEE Main', category: 'General', cutoff: '200 / 300' },
+            { exam: 'JEE Main', category: 'SC/ST', cutoff: '150 / 300' },
+        ];
+        const meritListData = [
+            { rank: 1, name: 'Rahul Singh', rollNumber: 'DS1003', exam: 'B.Sc. Finals' },
+            { rank: 2, name: 'Suman Kumar', rollNumber: 'DS1005', exam: 'B.Sc. Finals' },
+            { rank: 3, name: 'Aarti Devi', rollNumber: 'DS1006', exam: 'B.Sc. Finals' },
+        ];
+
+        function openModal(content) {
+            const modal = document.getElementById('resultModal');
+            const modalDetails = document.getElementById('modal-details');
+            modalDetails.innerHTML = content;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        function searchResult(event) {
+            event.preventDefault();
+            const rollNumber = document.getElementById('rollNumber').value.trim();
+            const examName = document.getElementById('examName').value;
+            const examYear = document.getElementById('examYear').value;
+            let content;
+
+            if (!rollNumber || !examName || !examYear) {
+                content = '<h3>Error</h3><p style="color:red;">Please fill in all the fields.</p>';
+            } else {
+                const result = resultsData.find(res =>
+                    res.rollNumber.toUpperCase() === rollNumber.toUpperCase() && res.examName === examName && res.examYear === examYear
+                );
+                if (result) {
+                    content = `
+                        <h3>Result for ${result.name}</h3>
+                        <p><strong>Roll Number:</strong> ${result.rollNumber}</p>
+                        <p><strong>Exam:</strong> ${result.examName}</p>
+                        <p><strong>Year:</strong> ${result.examYear}</p>
+                        <p><strong>Marks:</strong> ${result.marks}</p>
+                        <p><strong>Status:</strong> <span style="color:${result.status === 'Pass' ? 'green' : 'red'};">${result.status}</span></p>
+                        <p><strong>Rank:</strong> ${result.rank}</p>
+                    `;
+                } else {
+                    content = '<h3>Result Not Found</h3><p>Could not find a result matching the details provided. Please check your roll number and try again.</p>';
+                }
+            }
+            openModal(content);
+        }
+
+        function showDownload() {
+            const content = `
+                <h3>Download Scorecard</h3>
+                <p>This is a simulated download page. In a real scenario, a PDF or image of the scorecard would be generated here.</p>
+                <p><strong>Sample Scorecard Details:</strong></p>
+                <ul>
+                    <li>Student: Alok Sharma</li>
+                    <li>Exam: CUET 2025</li>
+                    <li>Marks: 450/800</li>
+                    <li>Rank: 12</li>
+                </ul>
+                <a href="#" class="ripple-button" style="margin-top: 20px;">Download PDF</a>
+            `;
+            openModal(content);
+        }
+
+        function showMeritList() {
+            let tableRows = meritListData.map(student => `
+                <tr>
+                    <td>${student.rank}</td>
+                    <td>${student.name}</td>
+                    <td>${student.rollNumber}</td>
+                    <td>${student.exam}</td>
+                </tr>
+            `).join('');
+            const content = `
+                <h3>Merit List</h3>
+                <p>The following is the merit list for B.Sc. Finals, 2024.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Exam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                    </tbody>
+                </table>
+            `;
+            openModal(content);
+        }
+
+        function showCutoffs() {
+            let tableRows = cutoffData.map(item => `
+                <tr>
+                    <td>${item.exam}</td>
+                    <td>${item.category}</td>
+                    <td>${item.cutoff}</td>
+                </tr>
+            `).join('');
+            const content = `
+                <h3>Cutoffs</h3>
+                <p>The cutoff marks for various exams and categories are listed below.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Category</th>
+                            <th>Cutoff Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                    </tbody>
+                </table>
+            `;
+            openModal(content);
+        }
+
+        function showVerification() {
+            const content = `
+                <h3>Degree Verification</h3>
+                <p>To verify the authenticity of your degree, you need to enter your unique certificate number.</p>
+                <div class="form-group">
+                    <label for="certNumber">Certificate Number</label>
+                    <input type="text" id="certNumber" placeholder="Enter Certificate Number">
+                </div>
+                <button class="ripple-button" style="margin-top: 20px;">Verify</button>
+                <p style="margin-top: 15px; font-style: italic;">(This is a placeholder. A real verification system would connect to a database.)</p>
+            `;
+            openModal(content);
+        }
+
+        // Ripple effect for buttons
+        document.querySelectorAll('.ripple-button').forEach(button => {
+            baddEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rippleSpan = document.createElement('span');
+                rippleSpan.classList.add('ripple-span');
+                rippleSpan.style.left = x + 'px';
+                rippleSpan.style.top = y + 'px';
+                this.appendChild(rippleSpan);
+                rippleSpan.addEventListener('animationend', () => {
+                    rippleSpan.remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

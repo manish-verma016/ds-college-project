@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Registration Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1a202c;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .form-container.active {
+            transform: scale(1.05);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            color: #1a202c;
+        }
+
+        .form-group input:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .button {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #4c51bf;
+            border-radius: 0.75rem;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .button:hover {
+            background-color: #434190;
+        }
+
+        .button:active {
+            transform: scale(0.98);
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Popup styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .popup-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: scale(0.8);
+            transition: transform 0.3s ease-out;
+        }
+
+        .popup-overlay.show .popup-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main container for forms -->
+    <div id="main-container" class="form-container">
+        
+        <!-- Login Form -->
+        <div id="login-form">
+            <h2 class="text-3xl font-bold mb-6 text-center text-indigo-700">Login</h2>
+            <form>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="button mt-4">Login</button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">
+                Don't have an account? <a href="#" id="show-registration" class="text-indigo-600 hover:underline font-semibold">Register now</a>
+            </p>
+        </div>
+
+        <!-- Registration Form (hidden by default) -->
+        <div id="registration-form" class="hidden">
+            <h2 class="text-3xl font-bold mb-6 text-center text-indigo-700">Register</h2>
+            <form>
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="button mt-4">Register</button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">
+                Already have an account? <a href="#" id="show-login" class="text-indigo-600 hover:underline font-semibold">Login here</a>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Popup for success messages -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div id="popup-content" class="popup-content">
+            <h3 id="popup-title" class="text-2xl font-bold mb-4 text-green-600"></h3>
+            <p id="popup-message" class="text-gray-700"></p>
+            <button id="close-popup" class="button mt-6 bg-indigo-600 hover:bg-indigo-700">Close</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const registrationForm = document.getElementById('registration-form');
+            const showRegistrationLink = document.getElementById('show-registration');
+            const showLoginLink = document.getElementById('show-login');
+            const popupOverlay = document.getElementById('popup-overlay');
+            const popupContent = document.getElementById('popup-content');
+            const popupTitle = document.getElementById('popup-title');
+            const popupMessage = document.getElementById('popup-message');
+            const closePopupButton = document.getElementById('close-popup');
+
+            // Function to show the popup
+            const showPopup = (title, message, isSuccess = true) => {
+                popupTitle.textContent = title;
+                popupMessage.textContent = message;
+                popupTitle.style.color = isSuccess ? '#22c55e' : '#ef4444'; // green for success, red for error
+                popupOverlay.style.display = 'flex';
+                setTimeout(() => {
+                    popupOverlay.classList.add('show');
+                }, 10);
+            };
+
+            // Function to hide the popup
+            const hidePopup = () => {
+                popupOverlay.classList.remove('show');
+                setTimeout(() => {
+                    popupOverlay.style.display = 'none';
+                }, 300);
+            };
+
+            // Event listener for showing registration form
+            showRegistrationLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginForm.classList.add('hidden');
+                registrationForm.classList.remove('hidden');
+            });
+
+            // Event listener for showing login form
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                registrationForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            });
+
+            // Event listener for login form submission
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Simulate a successful login
+                showPopup('Success!', `You have successfully logged in with email: ${email}`, true);
+
+                // Clear form fields
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+            });
+
+            // Event listener for registration form submission
+            registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('reg-username').value;
+                const email = document.getElementById('reg-email').value;
+                const password = document.getElementById('reg-password').value;
+
+                // Simulate a successful registration
+                showPopup('Success!', `User "${username}" has been successfully registered!`, true);
+
+                // Clear form fields
+                document.getElementById('reg-username').value = '';
+                document.getElementById('reg-email').value = '';
+                document.getElementById('reg-password').value = '';
+            });
+
+            // Close popup button
+            closePopupButton.addEventListener('click', hidePopup);
+
+            // Ripple effect for all buttons
+            document.querySelectorAll('.button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple');
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    this.appendChild(ripple);
+
+                    ripple.addEventListener('animationend', () => {
+                        this.removeChild(ripple);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

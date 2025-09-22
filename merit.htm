@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Merit List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1E3A8A;
+            --secondary-color: #3B82F6;
+            --background-color: #F3F4F6;
+            --card-background: #ffffff;
+            --text-color: #111827;
+            --border-color: #D1D5DB;
+            --admitted-color: #10B981;
+            --waitlisted-color: #F59E0B;
+            --not-selected-color: #EF4444;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .nav-link {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            font-weight: 700;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .announcement {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1em;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+
+        #searchBar, .filters select, #downloadPdfBtn {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        #searchBar {
+            flex-grow: 1;
+        }
+
+        #searchBar:focus, .filters select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        #downloadPdfBtn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        #downloadPdfBtn:hover {
+            background-color: #1E3166;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-top: 20px;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border: none;
+        }
+
+        tbody tr {
+            background-color: var(--card-background);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        tbody tr:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .admitted { background-color: rgba(16, 185, 129, 0.1); color: var(--admitted-color); }
+        .waitlisted { background-color: rgba(245, 158, 11, 0.1); color: var(--waitlisted-color); }
+        .not-selected { background-color: rgba(239, 68, 68, 0.1); color: var(--not-selected-color); }
+
+        .icon { margin-right: 8px; font-size: 1.1em; }
+        .fa-check-circle { color: var(--admitted-color); }
+        .fa-clock { color: var(--waitlisted-color); }
+        .fa-times-circle { color: var(--not-selected); }
+
+        .cutoff-display {
+            background-color: #EBF5FF;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #D7E7FF;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-link {
+                position: static;
+                transform: none;
+                margin-bottom: 10px;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="index.htm" class="nav-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <h1>Official Merit List</h1>
+            <p class="announcement">Final round admissions for all courses are now open. Waitlisted candidates, please check your status!</p>
+        </header>
+
+        <section class="controls">
+            <input type="text" id="searchBar" placeholder="Search by Name or Roll Number..." aria-label="Search">
+            <div class="filters">
+                <select id="courseFilter" aria-label="Filter by course">
+                    <option value="All">All Courses</option>
+                    <optgroup label="Undergraduate">
+                        <option value="B.Tech CSE">B.Tech CSE</option>
+                        <option value="B.Tech ECE">B.Tech ECE</option>
+                        <option value="B.Com">B.Com</option>
+                        <option value="B.A.">B.A.</option>
+                        <option value="B.Sc.">B.Sc.</option>
+                        <option value="BCA">BCA</option>
+                        <option value="LL.B.">LL.B.</option>
+                    </optgroup>
+                    <optgroup label="Postgraduate">
+                        <option value="M.Tech CSE">M.Tech CSE</option>
+                        <option value="MBA">MBA</option>
+                        <option value="M.Sc.">M.Sc.</option>
+                        <option value="M.Com">M.Com</option>
+                        <option value="MCA">MCA</option>
+                    </optgroup>
+                </select>
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="All">All Categories</option>
+                    <option value="General">General</option>
+                    <option value="OBC">OBC</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                </select>
+            </div>
+            <button id="downloadPdfBtn">Download Full List (PDF)</button>
+        </section>
+        
+        <div id="cutoff-info" class="cutoff-display" style="display:none;"></div>
+
+        <div class="table-container">
+            <table id="meritTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Roll No.</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Category</th>
+                        <th>Cutoff Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const meritList = [
+                // UG Courses
+                { rank: 1, roll: 'B.Tech-CS-01', name: 'Alok Sharma', course: 'B.Tech CSE', category: 'General', cutoff: 95.5, status: 'Admitted' },
+                { rank: 2, roll: 'B.Tech-CS-02', name: 'Priya Singh', course: 'B.Tech CSE', category: 'OBC', cutoff: 94.2, status: 'Admitted' },
+                { rank: 1, roll: 'BCA-001', name: 'Rajiv Kumar', course: 'BCA', category: 'General', cutoff: 88.0, status: 'Admitted' },
+                { rank: 2, roll: 'BCA-002', name: 'Sneha Jain', course: 'BCA', category: 'SC', cutoff: 81.5, status: 'Waitlisted' },
+                { rank: 1, roll: 'LLB-001', name: 'Ananya Malhotra', course: 'LL.B.', category: 'General', cutoff: 92.0, status: 'Admitted' },
+                { rank: 1, roll: 'BA-001', name: 'Vivek Yadav', course: 'B.A.', category: 'OBC', cutoff: 78.5, status: 'Admitted' },
+                { rank: 2, roll: 'BA-002', name: 'Tara Singh', course: 'B.A.', category: 'General', cutoff: 75.0, status: 'Waitlisted' },
+                { rank: 1, roll: 'BSc-001', name: 'Rohan Mehra', course: 'B.Sc.', category: 'General', cutoff: 89.0, status: 'Admitted' },
+                { rank: 1, roll: 'BCom-001', name: 'Kirti Verma', course: 'B.Com', category: 'General', cutoff: 85.5, status: 'Admitted' },
+                { rank: 2, roll: 'BCom-002', name: 'Akash Patel', course: 'B.Com', category: 'OBC', cutoff: 82.3, status: 'Admitted' },
+                
+                // PG Courses
+                { rank: 1, roll: 'M.Tech-CS-01', name: 'Vikram Patel', course: 'M.Tech CSE', category: 'General', cutoff: 92.5, status: 'Admitted' },
+                { rank: 2, roll: 'M.Tech-CS-02', name: 'Ravi Yadav', course: 'M.Tech CSE', category: 'OBC', cutoff: 88.5, status: 'Admitted' },
+                { rank: 1, roll: 'MCA-001', name: 'Neha Sharma', course: 'MCA', category: 'General', cutoff: 87.0, status: 'Admitted' },
+                { rank: 1, roll: 'M.Com-001', name: 'Suman Aggarwal', course: 'M.Com', category: 'General', cutoff: 79.0, status: 'Admitted' },
+                { rank: 2, roll: 'M.Com-002', name: 'Arjun Desai', course: 'M.Com', category: 'General', cutoff: 75.5, status: 'Waitlisted' },
+                { rank: 1, roll: 'MSc-001', name: 'Pooja Reddy', course: 'M.Sc.', category: 'General', cutoff: 85.0, status: 'Admitted' },
+                { rank: 2, roll: 'MSc-002', name: 'Gaurav Kumar', course: 'M.Sc.', category: 'OBC', cutoff: 82.2, status: 'Waitlisted' },
+            ];
+
+            const cutoffData = {
+                'B.Tech CSE': { high: 95.5, low: 84.8 },
+                'B.Tech ECE': { high: 91.0, low: 91.0 },
+                'B.Com': { high: 85.5, low: 82.3 },
+                'B.A.': { high: 78.5, low: 75.0 },
+                'B.Sc.': { high: 89.0, low: 89.0 },
+                'BCA': { high: 88.0, low: 81.5 },
+                'LL.B.': { high: 92.0, low: 92.0 },
+                'M.Tech CSE': { high: 92.5, low: 82.0 },
+                'MBA': { high: 90.0, low: 90.0 },
+                'M.Sc.': { high: 85.0, low: 82.2 },
+                'M.Com': { high: 79.0, low: 75.5 },
+                'MCA': { high: 87.0, low: 87.0 },
+            };
+
+            const tableBody = document.querySelector('#meritTable tbody');
+            const searchBar = document.getElementById('searchBar');
+            const courseFilter = document.getElementById('courseFilter');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+            const cutoffInfoDiv = document.getElementById('cutoff-info');
+
+            function renderTable(data) {
+                tableBody.innerHTML = '';
+                data.forEach(student => {
+                    const row = document.createElement('tr');
+                    
+                    let statusIcon = '';
+                    let statusClass = '';
+
+                    switch (student.status) {
+                        case 'Admitted':
+                            statusIcon = '<i class="fas fa-check-circle icon"></i>';
+                            statusClass = 'admitted';
+                            break;
+                        case 'Waitlisted':
+                            statusIcon = '<i class="fas fa-clock icon"></i>';
+                            statusClass = 'waitlisted';
+                            break;
+                        case 'Not Selected':
+                            statusIcon = '<i class="fas fa-times-circle icon"></i>';
+                            statusClass = 'not-selected';
+                            break;
+                    }
+
+                    row.innerHTML = `
+                        <td>${student.rank}</td>
+                        <td>${student.roll}</td>
+                        <td>${student.name}</td>
+                        <td>${student.course}</td>
+                        <td>${student.category}</td>
+                        <td>${student.cutoff}</td>
+                        <td><span class="status ${statusClass}">${statusIcon}${student.status}</span></td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            function displayCutoffInfo(course) {
+                const info = cutoffData[course];
+                if (info) {
+                    cutoffInfoDiv.style.display = 'block';
+                    cutoffInfoDiv.innerHTML = `
+                        <strong>Cutoff Scores for ${course}:</strong>
+                        Highest: <span style="color: var(--admitted-color);">${info.high}</span> | 
+                        Lowest: <span style="color: var(--waitlisted-color);">${info.low}</span>
+                    `;
+                } else {
+                    cutoffInfoDiv.style.display = 'none';
+                }
+            }
+
+            function filterData() {
+                const searchText = searchBar.value.toLowerCase();
+                const selectedCourse = courseFilter.value;
+                const selectedCategory = categoryFilter.value;
+
+                const filteredList = meritList.filter(student => {
+                    const matchesSearch = student.name.toLowerCase().includes(searchText) || student.roll.toLowerCase().includes(searchText);
+                    const matchesCourse = selectedCourse === 'All' || student.course === selectedCourse;
+                    const matchesCategory = selectedCategory === 'All' || student.category === selectedCategory;
+                    return matchesSearch && matchesCourse && matchesCategory;
+                });
+
+                renderTable(filteredList);
+                displayCutoffInfo(selectedCourse);
+            }
+
+            // Event listeners
+            searchBar.addEventListener('input', filterData);
+            courseFilter.addEventListener('change', filterData);
+            categoryFilter.addEventListener('change', filterData);
+
+            renderTable(meritList);
+
+            // Placeholder for PDF download
+            downloadPdfBtn.addEventListener('click', () => {
+                alert('PDF download feature can be implemented using a library like jsPDF.');
+            });
+        });
+    </script>
+</body>
+</html>
